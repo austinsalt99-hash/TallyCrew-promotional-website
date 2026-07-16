@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { VoiceLogEntry } from "@/lib/parseVoiceLog";
 
 type Status = "idle" | "listening" | "processing" | "done" | "error";
@@ -17,7 +17,11 @@ export function VoiceLogDemo() {
   const [error, setError] = useState("");
   const recognitionRef = useRef<SpeechRecognition | null>(null);
 
-  const supportsSpeech = typeof window !== "undefined" && !!getSpeechRecognition();
+  const [supportsSpeech, setSupportsSpeech] = useState(false);
+
+  useEffect(() => {
+    setSupportsSpeech(!!getSpeechRecognition());
+  }, []);
 
   async function submitTranscript(text: string) {
     setStatus("processing");
