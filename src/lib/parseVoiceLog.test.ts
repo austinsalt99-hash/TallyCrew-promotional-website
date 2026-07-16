@@ -27,4 +27,12 @@ describe("parseVoiceLogTranscript", () => {
     const client = fakeClient("not json");
     await expect(parseVoiceLogTranscript("test", client)).rejects.toThrow();
   });
+
+  it("parses a response wrapped in markdown code fences", async () => {
+    const client = fakeClient(
+      "```json\n" + JSON.stringify({ job: "Riverside", hours: 8, description: "Framing work" }) + "\n```"
+    );
+    const entry = await parseVoiceLogTranscript("Eight hours on Riverside", client);
+    expect(entry).toEqual({ job: "Riverside", hours: 8, description: "Framing work" });
+  });
 });
