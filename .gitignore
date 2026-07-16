@@ -1,6 +1,9 @@
 # Brainstorming visual companion sessions (ephemeral mockups)
 .superpowers/
 
+# Local git worktrees used for isolated subagent-driven builds
+.worktrees/
+
 # Dependencies
 node_modules/
 
