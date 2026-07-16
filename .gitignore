@@ -1,0 +1,16 @@
+# Brainstorming visual companion sessions (ephemeral mockups)
+.superpowers/
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Env
+.env*.local
+
+# Misc
+.DS_Store
+*.tsbuildinfo
